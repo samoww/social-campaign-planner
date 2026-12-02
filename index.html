@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A lightweight social media campaign planner for organizing content across channels.">
+  <title>Social Campaign Planner</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="smile">☺</span><span>CAMPAIGN <b>PLANNER</b></span></div>
+    <span class="tag">A simple agency workflow tool</span>
+  </header>
+  <main class="shell">
+    <section class="intro">
+      <p class="eyebrow">PLAN · ORGANIZE · DELIVER</p>
+      <h1>Make every post <em>count.</em></h1>
+      <p class="sub">A practical content calendar for small teams and independent marketers. Add campaign posts, track their status, and export your plan.</p>
+    </section>
+    <section class="stats" aria-label="Campaign summary">
+      <article><span>Total posts</span><strong id="total">0</strong></article>
+      <article><span>In progress</span><strong id="progress">0</strong></article>
+      <article><span>Published</span><strong id="published">0</strong></article>
+    </section>
+    <section class="workspace">
+      <div class="section-head">
+        <div><p class="eyebrow">YOUR WORKSPACE</p><h2>Content calendar</h2></div>
+        <button id="exportBtn" class="secondary">Export CSV</button>
+      </div>
+      <form id="postForm" class="form">
+        <label>Post title<input id="title" required maxlength="90" placeholder="e.g. Introducing our new service"></label>
+        <label>Channel<select id="channel"><option>Instagram</option><option>Facebook</option><option>LinkedIn</option><option>TikTok</option><option>YouTube</option><option>X</option></select></label>
+        <label>Publish date<input id="date" type="date" required></label>
+        <label>Status<select id="status"><option>Idea</option><option>In progress</option><option>Ready</option><option>Published</option></select></label>
+        <button class="primary" type="submit">+ Add post</button>
+      </form>
+      <div class="filters">
+        <input id="search" type="search" placeholder="Search posts…" aria-label="Search posts">
+        <select id="filterStatus" aria-label="Filter by status"><option value="">All statuses</option><option>Idea</option><option>In progress</option><option>Ready</option><option>Published</option></select>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Post</th><th>Channel</th><th>Publish date</th><th>Status</th><th></th></tr></thead>
+          <tbody id="postRows"><tr><td colspan="5" class="empty">No posts yet. Add your first post above.</td></tr></tbody>
+        </table>
+      </div>
+      <p class="note">Your entries are saved in this browser on this device. Export a CSV to keep a backup or share your plan.</p>
+    </section>
+  </main>
+  <footer>Built as an open starter project · Customize it for your team's workflow</footer>
+  <script src="app.js"></script>
+</body>
+</html>
